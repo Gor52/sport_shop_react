@@ -5,12 +5,15 @@ import { useCart } from '/src/contexts/CartContext';
 import { useAuth } from '/src/contexts/AuthContext';
 import './Header.css';
 
+// Компонент шапки сайта, содержит навигацию, переключатель темы, информацию о пользователе и кнопку корзины
 const Header = () => {
+  // Получаем функции и данные из контекстов
   const { theme, toggleTheme } = useTheme();
   const { getTotalItems } = useCart();
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
 
+  // Обработчик выхода из системы
   const handleLogout = () => {
     logout();
     navigate('/login');

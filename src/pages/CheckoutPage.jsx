@@ -8,16 +8,20 @@ import { createOrder } from '/src/api/orders';
 import { getUserById } from '/src/api/users';
 import './CheckoutPage.css';
 
+// Страница оформления заказа
+// Позволяет выбрать способ оплаты, указать адрес доставки и оформить заказ
 const CheckoutPage = () => {
   const navigate = useNavigate();
   const { cart, getTotalPrice, getSubtotal, getDiscountAmount, clearCart } = useCart();
   const { user } = useAuth();
   const { theme } = useTheme();
   
+  // Вычисляем суммы и скидки для отображения
   const personalDiscount = parseFloat(user?.personal_discount) || 0;
   const subtotal = getSubtotal();
   const discountAmount = getDiscountAmount();
   const total = getTotalPrice();
+  // Состояния для формы оформления заказа
   const [paymentTypes, setPaymentTypes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -28,6 +32,7 @@ const CheckoutPage = () => {
     order_comment: ''
   });
 
+  // Загружаем типы оплаты при монтировании компонента
   useEffect(() => {
     const loadPaymentTypes = async () => {
       try {
@@ -44,12 +49,14 @@ const CheckoutPage = () => {
     loadPaymentTypes();
   }, []);
 
+  // Если у пользователя есть адрес по умолчанию, подставляем его в форму
   useEffect(() => {
     if (user?.default_address) {
       setFormData(prev => ({ ...prev, delivery_address: user.default_address }));
     }
   }, [user]);
 
+  // Обработчик изменения полей формы
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -58,6 +65,7 @@ const CheckoutPage = () => {
     setError(null);
   };
 
+  // Обработчик отправки формы оформления заказа
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError(null);

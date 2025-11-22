@@ -5,10 +5,13 @@ import { useTheme } from '/src/contexts/ThemeContext';
 import { register as registerAPI } from '/src/api/auth';
 import './Login.css';
 
+// Страница регистрации нового пользователя
+// Предоставляет форму для создания нового аккаунта
 export default function Registration() {
   const navigate = useNavigate();
   const { login } = useAuth();
   const { theme } = useTheme();
+  // Состояния для формы регистрации
   const [formData, setFormData] = useState({
     last_name: '',
     first_name: '',
@@ -30,6 +33,8 @@ export default function Registration() {
     setError('');
   };
 
+  // Обработчик отправки формы регистрации
+  // Валидирует данные и отправляет их на сервер для создания нового аккаунта
   const handleRegister = async (e) => {
     e.preventDefault();
     setError('');

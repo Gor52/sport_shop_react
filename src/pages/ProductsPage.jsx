@@ -6,14 +6,17 @@ import { getCategories } from '/src/api/categories';
 import { getManufacturers } from '/src/api/manufacturers';
 import './ProductsPage.css';
 
+// Страница каталога товаров
 const ProductsPage = () => {
   const { theme } = useTheme();
+  // Состояния для данных товаров, категорий и производителей
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [manufacturers, setManufacturers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   
+  // Состояния для фильтров и сортировки
   const [selectedCategory, setSelectedCategory] = useState('');
   const [selectedManufacturer, setSelectedManufacturer] = useState('');
   const [sortBy, setSortBy] = useState('default'); 
@@ -47,13 +50,13 @@ const ProductsPage = () => {
 
     if (selectedCategory) {
       filtered = filtered.filter(product => 
-        product.category_id === parseInt(selectedCategory)
+        product.category_title === selectedCategory
       );
     }
 
     if (selectedManufacturer) {
       filtered = filtered.filter(product => 
-        product.manufacturer_id === parseInt(selectedManufacturer)
+        product.manufacturer_title === selectedManufacturer
       );
     }
 
@@ -74,6 +77,7 @@ const ProductsPage = () => {
     return filtered;
   }, [products, selectedCategory, selectedManufacturer, sortBy]);
 
+  // Загрузка
   if (loading) {
     return (
       <div className={`products-page ${theme}`}>
@@ -98,6 +102,7 @@ const ProductsPage = () => {
     );
   }
 
+  // Функция для сброса всех фильтров и сортировки
   const handleResetFilters = () => {
     setSelectedCategory('');
     setSelectedManufacturer('');
@@ -121,7 +126,7 @@ const ProductsPage = () => {
             >
               <option value="">Все категории</option>
               {categories.map(category => (
-                <option key={category.id_category} value={category.id_category}>
+                <option key={category.id_category} value={category.title}>
                   {category.title}
                 </option>
               ))}
@@ -138,7 +143,7 @@ const ProductsPage = () => {
             >
               <option value="">Все производители</option>
               {manufacturers.map(manufacturer => (
-                <option key={manufacturer.id_manufacturer} value={manufacturer.id_manufacturer}>
+                <option key={manufacturer.id_manufacturer} value={manufacturer.title}>
                   {manufacturer.title}
                 </option>
               ))}

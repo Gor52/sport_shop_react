@@ -5,17 +5,22 @@ import { useTheme } from '/src/contexts/ThemeContext';
 import { useAuth } from '/src/contexts/AuthContext';
 import './CartPage.css';
 
+// Страница корзины покупок
+// Отображает товары в корзине, позволяет изменять количество и удалять товары
 const CartPage = () => {
+  // Получаем функции и данные из контекстов
   const { cart, removeFromCart, updateQuantity, getTotalPrice, getSubtotal, getDiscountAmount } = useCart();
   const { theme } = useTheme();
   const { user } = useAuth();
   const navigate = useNavigate();
   
+  // Вычисляем суммы и скидки для отображения
   const personalDiscount = parseFloat(user?.personal_discount) || 0;
   const subtotal = getSubtotal();
   const discountAmount = getDiscountAmount();
   const total = getTotalPrice();
   
+  // Проверяем, является ли пользователь администратором
   const isAdmin = user?.role_title === 'admin' || user?.role === 'admin';
   
   if (isAdmin) {

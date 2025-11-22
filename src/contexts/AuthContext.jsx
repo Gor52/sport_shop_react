@@ -1,12 +1,17 @@
 import React, { useState, createContext, useContext, useEffect } from 'react';
 
+// Создаем контекст для управления авторизацией пользователей
 const AuthContext = createContext();
 
+// Провайдер контекста авторизации
+// Управляет состоянием авторизации, данными пользователя и их сохранением в localStorage
 export const AuthProvider = ({ children }) => {
+  // Состояния для отслеживания авторизации, данных пользователя и загрузки
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
+  // При монтировании компонента загружаем сохраненные данные пользователя из localStorage
   useEffect(() => {
     const savedUser = localStorage.getItem('user');
     const savedAuth = localStorage.getItem('isAuthenticated');
@@ -30,6 +35,8 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
+  // Функция для входа пользователя в систему
+  // Сохраняет данные пользователя в состояние и localStorage
   const login = (userData) => {
     setIsAuthenticated(true);
     const normalizedUserData = {
@@ -41,6 +48,8 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem('isAuthenticated', 'true');
   };
 
+  // Функция для выхода пользователя из системы
+  // Очищает состояние и данные из localStorage
   const logout = () => {
     setIsAuthenticated(false);
     setUser(null);
@@ -48,6 +57,8 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem('isAuthenticated');
   };
 
+  // Функция для обновления данных пользователя
+  // Используется при редактировании профиля
   const updateUserData = (userData) => {
     setUser(userData);
     localStorage.setItem('user', JSON.stringify(userData));
@@ -67,6 +78,8 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+// Хук для использования контекста авторизации в компонентах
+// Проверяет, что компонент находится внутри AuthProvider
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {

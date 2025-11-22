@@ -5,11 +5,14 @@ import { useTheme } from '/src/contexts/ThemeContext';
 import { login as loginAPI } from '/src/api/auth';
 import './Login.css';
 
+// Страница входа в систему
+// Предоставляет форму для авторизации пользователя
 export default function Login() {
   const navigate = useNavigate();
   const location = useLocation();
   const { login } = useAuth();
   const { theme } = useTheme();
+  // Состояния для формы входа
   const [formData, setFormData] = useState({
     login: '',
     password: ''
@@ -17,15 +20,18 @@ export default function Login() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   
+  // Получаем сообщение об ошибке из состояния навигации
   const state = location.state || {};
   const messageFromState = state.message || '';
   
+  // Отображаем сообщение об ошибке, если оно было передано через навигацию
   useEffect(() => {
     if (messageFromState) {
       setError(messageFromState);
     }
   }, [messageFromState]);
 
+  // Обработчик изменения полей формы
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -34,6 +40,8 @@ export default function Login() {
     setError('');
   };
 
+  // Обработчик отправки формы входа
+  // Отправляет данные на сервер и авторизует пользователя при успехе
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');

@@ -6,14 +6,18 @@ import { getUserById, updateUser, deleteUser } from '/src/api/users';
 import { getOrdersByUserId } from '/src/api/orders';
 import './ProfilePage.css';
 
+// Страница личного кабинета пользователя
+// Позволяет просматривать и редактировать данные профиля, а также просматривать историю заказов
 const ProfilePage = () => {
   const navigate = useNavigate();
   const { user, login, logout, updateUserData } = useAuth();
   const { theme } = useTheme();
+  // Состояния для управления страницей
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
+  // Данные формы для редактирования профиля
   const [formData, setFormData] = useState({
     last_name: '',
     first_name: '',
@@ -31,8 +35,10 @@ const ProfilePage = () => {
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [showOrders, setShowOrders] = useState(false);
   
+  // Проверяем, является ли пользователь администратором
   const isAdmin = user?.role_title === 'admin' || user?.role === 'admin';
 
+  // Загружаем данные пользователя при монтировании компонента
   useEffect(() => {
     const loadUserData = async () => {
       if (!user?.id) {
@@ -69,6 +75,7 @@ const ProfilePage = () => {
     loadUserData();
   }, [user]);
 
+  // Загружаем заказы пользователя, когда он открывает раздел истории заказов
   useEffect(() => {
     const loadOrders = async () => {
       if (!user?.id || !showOrders) {

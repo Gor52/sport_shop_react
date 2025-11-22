@@ -4,25 +4,32 @@ import { useTheme } from '/src/contexts/ThemeContext';
 import { getReviewsByProductId, createReview } from '/src/api/reviews';
 import './ProductReviews.css';
 
+// Компонент для отображения и добавления отзывов о товаре
 const ProductReviews = ({ productId }) => {
+  // Получаем данные пользователя и темы из контекстов
   const { user, isAuthenticated } = useAuth();
   const { theme } = useTheme();
+  // Состояния для управления отзывами
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [showForm, setShowForm] = useState(false);
+  // Данные формы для нового отзыва
   const [formData, setFormData] = useState({
     rating: 5,
     comment: ''
   });
   const [submitting, setSubmitting] = useState(false);
 
+  // Проверка на то, может ли пользователь оставлять отзывы 
   const canWriteReview = isAuthenticated && user?.role_title === 'user';
 
+  // Загружаем отзывы при монтировании компонента или изменении productId
   useEffect(() => {
     loadReviews();
   }, [productId]);
 
+  // Функция для загрузки отзывов о товаре с сервера
   const loadReviews = async () => {
     try {
       setLoading(true);
@@ -37,6 +44,7 @@ const ProductReviews = ({ productId }) => {
     }
   };
 
+  // Обработчик изменения полей формы
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -44,6 +52,7 @@ const ProductReviews = ({ productId }) => {
     });
   };
 
+  // Обработчик изменения оценки товара
   const handleRatingChange = (rating) => {
     setFormData({
       ...formData,
@@ -51,6 +60,7 @@ const ProductReviews = ({ productId }) => {
     });
   };
 
+  // Обработчик отправки формы с новым отзывом
   const handleSubmit = async (e) => {
     e.preventDefault();
     
@@ -86,12 +96,14 @@ const ProductReviews = ({ productId }) => {
     }
   };
 
+  // Вычисление среднего рейтинга всех отзывов
   const calculateAverageRating = () => {
     if (reviews.length === 0) return 0;
     const sum = reviews.reduce((acc, review) => acc + review.rating, 0);
     return (sum / reviews.length).toFixed(1);
   };
 
+  // Функция для отображения рейтинга в виде звездочек
   const renderStars = (rating) => {
     return '★'.repeat(rating) + '☆'.repeat(5 - rating);
   };

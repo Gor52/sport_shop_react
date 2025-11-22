@@ -18,6 +18,8 @@ import AdminPanel from '/src/Admin_panel';
 import { useTheme } from '/src/contexts/ThemeContext';
 import './App.css';
 
+// Основной компонент приложения, который использует контексты
+// Отображает шапку и маршруты приложения
 const AppContent = () => {
   const { theme } = useTheme();
   
@@ -82,6 +84,9 @@ const AppContent = () => {
   );
 };
 
+// Корневой компонент приложения
+// Оборачивает все приложение в провайдеры контекстов для управления состоянием
+// и настраивает роутинг с помощью BrowserRouter
 const App = () => {
   return (
     <ThemeProvider>

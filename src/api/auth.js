@@ -1,5 +1,8 @@
+// Базовый URL для API авторизации
 const API_URL = 'http://localhost:3001/api/auth';
 
+// Функция для входа пользователя в систему
+// Отправляет запрос на сервер с логином и паролем
 export async function login(credentials) {
     const response = await fetch(`${API_URL}/login`, {
         method: 'POST',
@@ -20,6 +23,8 @@ export async function login(credentials) {
     return await response.json();
 }
 
+// Функция для регистрации нового пользователя
+// Отправляет данные пользователя на сервер для создания нового аккаунта
 export async function register(userData) {
     const response = await fetch(`${API_URL}/register`, {
         method: 'POST',

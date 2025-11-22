@@ -2,13 +2,18 @@ import React, { useState, createContext, useContext, useEffect } from 'react';
 import { useAuth } from './AuthContext';
 import * as cartAPI from '/src/api/cart';
 
+// Создаем контекст для управления корзиной покупок
 const CartContext = createContext();
 
+// Провайдер контекста корзины
+// Управляет состоянием корзины, синхронизирует с сервером и вычисляет итоговые суммы
 export const CartProvider = ({ children }) => {
+  // Состояния для корзины и загрузки
   const [cart, setCart] = useState([]);
   const [loading, setLoading] = useState(true);
   const { user, isAuthenticated } = useAuth();
 
+  // При изменении пользователя или статуса авторизации загружаем корзину с сервера
   useEffect(() => {
     const loadCart = async () => {
       if (!isAuthenticated || !user?.id) {
@@ -43,6 +48,8 @@ export const CartProvider = ({ children }) => {
     loadCart();
   }, [user?.id, isAuthenticated]);
 
+  // Функция для добавления товара в корзину
+  // Если товар уже есть в корзине, увеличивает его количество
   const addToCart = async (product) => {
     if (!isAuthenticated || !user?.id) {
       throw new Error('Для добавления товаров в корзину необходимо войти в систему');
@@ -89,6 +96,7 @@ export const CartProvider = ({ children }) => {
     }
   };
 
+  // Функция для удаления товара из корзины
   const removeFromCart = async (productId) => {
     if (!isAuthenticated || !user?.id) {
       return;
@@ -105,6 +113,8 @@ export const CartProvider = ({ children }) => {
     }
   };
 
+  // Функция для обновления количества товара в корзине
+  // Если количество становится 0 или меньше, товар удаляется из корзины
   const updateQuantity = async (productId, newQuantity) => {
     if (!isAuthenticated || !user?.id) {
       return;
@@ -141,10 +151,12 @@ export const CartProvider = ({ children }) => {
     }
   };
 
+  // Функция для подсчета общего количества товаров в корзине
   const getTotalItems = () => {
     return cart.reduce((total, item) => total + item.quantity, 0);
   };
 
+  // Функция для вычисления итоговой суммы с учетом персональной скидки пользователя
   const getTotalPrice = () => {
     const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
     const personalDiscount = parseFloat(user?.personal_discount) || 0;
@@ -163,10 +175,12 @@ export const CartProvider = ({ children }) => {
     return subtotal;
   };
 
+  // Функция для вычисления суммы товаров без учета скидок
   const getSubtotal = () => {
     return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
   };
 
+  // Функция для вычисления размера персональной скидки в денежном выражении
   const getDiscountAmount = () => {
     const subtotal = getSubtotal();
     const personalDiscount = parseFloat(user?.personal_discount) || 0;
@@ -176,6 +190,7 @@ export const CartProvider = ({ children }) => {
     return 0;
   };
 
+  // Функция для полной очистки корзины
   const clearCart = async () => {
     if (!isAuthenticated || !user?.id) {
       setCart([]);
@@ -209,6 +224,8 @@ export const CartProvider = ({ children }) => {
   );
 };
 
+// Хук для использования контекста корзины в компонентах
+// Проверяет, что компонент находится внутри CartProvider
 export const useCart = () => {
   const context = useContext(CartContext);
   if (!context) {

@@ -1,5 +1,7 @@
+// Базовый URL для API корзины
 const API_URL = 'http://localhost:3001/api/cart';
 
+// Функция для получения корзины пользователя с сервера
 export async function getCart(userId) {
     const response = await fetch(`${API_URL}/${userId}`);
     if (!response.ok) {
@@ -8,8 +10,10 @@ export async function getCart(userId) {
     return await response.json();
 }
 
+// Альтернативное название для функции getCart
 export const getCartByUserId = getCart;
 
+// Функция для добавления товара в корзину на сервере
 export async function addToCart(userId, productId, quantity, price) {
     const response = await fetch(API_URL, {
         method: 'POST',
@@ -30,6 +34,7 @@ export async function addToCart(userId, productId, quantity, price) {
     return await response.json();
 }
 
+// Функция для обновления количества товара в корзине на сервере
 export async function updateCartItem(userId, productId, quantity, price) {
     const response = await fetch(`${API_URL}/${userId}/${productId}`, {
         method: 'PUT',
@@ -48,6 +53,7 @@ export async function updateCartItem(userId, productId, quantity, price) {
     return await response.json();
 }
 
+// Функция для удаления товара из корзины на сервере
 export async function removeFromCart(userId, productId) {
     const response = await fetch(`${API_URL}/${userId}/${productId}`, {
         method: 'DELETE',
@@ -59,6 +65,7 @@ export async function removeFromCart(userId, productId) {
     return await response.json();
 }
 
+// Функция для полной очистки корзины пользователя на сервере
 export async function clearCart(userId) {
     const response = await fetch(`${API_URL}/${userId}`, {
         method: 'DELETE',

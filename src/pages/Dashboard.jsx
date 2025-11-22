@@ -4,11 +4,14 @@ import { useTheme } from '/src/contexts/ThemeContext';
 import { useAuth } from '/src/contexts/AuthContext';
 import './Dashboard.css';
 
+// Главная страница приложения (витрина)
+// Отображает приветственный блок, преимущества магазина, категории товаров и информацию о магазине
 const Dashboard = () => {
   const { theme } = useTheme();
   const { user, logout, isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
+  // Обработчик выхода из системы
   const handleLogout = () => {
     logout();
     navigate('/login');
